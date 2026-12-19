@@ -1,4 +1,4 @@
-name: Publikacja Kalon - wersja testowa
+name: Publikacja Rukon - wersja testowa
 
 on:
   push:
@@ -21,15 +21,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Pobierz najnowsze Kalon dev-mode
+      - name: Pobierz najnowszą wersję gry Rukon z dev-mode
         run: |
           set -euo pipefail
           SOURCE_SHA="$(git ls-remote https://github.com/The-RozU/Karcianka.git refs/heads/dev-mode | cut -f1)"
           test -n "${SOURCE_SHA}"
-          curl -fL --retry 3 "https://github.com/The-RozU/Karcianka/archive/${SOURCE_SHA}.zip" -o /tmp/kalon-dev.zip
-          mkdir -p /tmp/kalon-dev public public/dev
-          unzip -q /tmp/kalon-dev.zip -d /tmp/kalon-dev
-          SOURCE_DIR="$(find /tmp/kalon-dev -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          curl -fL --retry 3 "https://github.com/The-RozU/Karcianka/archive/${SOURCE_SHA}.zip" -o /tmp/rukon-dev.zip
+          mkdir -p /tmp/rukon-dev public public/dev
+          unzip -q /tmp/rukon-dev.zip -d /tmp/rukon-dev
+          SOURCE_DIR="$(find /tmp/rukon-dev -mindepth 1 -maxdepth 1 -type d -print -quit)"
           test -n "${SOURCE_DIR}"
           cp -a "${SOURCE_DIR}/." public/
           cp -a "${SOURCE_DIR}/." public/dev/
@@ -41,19 +41,19 @@ jobs:
           test -f public/maze-generator.js
           test -f public/game.js
           cmp public/index.html public/dev/index.html
-          VERSION="$(sed -n 's@.*<title>Kalon.*v\(0\.[0-9]*\.[0-9]*\)</title>.*@\1@p' public/index.html | head -n 1)"
+          VERSION="$(sed -n 's@.*<title>[^<]*v\(0\.[0-9]*\.[0-9]*\)</title>.*@\1@p' public/index.html | head -n 1)"
           test -n "${VERSION}"
           grep -Fq "style.css?v=${VERSION}" public/index.html
           grep -Fq "game.js?v=${VERSION}" public/index.html
           grep -Fq "maze-generator.js?v=${VERSION}" public/index.html
-          echo "Przygotowano Kalon v${VERSION}, commit ${SOURCE_SHA}"
+          echo "Przygotowano Rukon v${VERSION}, commit ${SOURCE_SHA}"
       - name: Zachowaj eksperyment labiryntu pod /experiment/
         run: |
           set -euo pipefail
-          curl -fL --retry 3 "https://github.com/The-RozU/Karcianka/archive/refs/heads/experiment/labirynt-5x8.zip" -o /tmp/kalon-experiment.zip
-          mkdir -p /tmp/kalon-experiment public/experiment
-          unzip -q /tmp/kalon-experiment.zip -d /tmp/kalon-experiment
-          SOURCE_DIR="$(find /tmp/kalon-experiment -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          curl -fL --retry 3 "https://github.com/The-RozU/Karcianka/archive/refs/heads/experiment/labirynt-5x8.zip" -o /tmp/rukon-experiment.zip
+          mkdir -p /tmp/rukon-experiment public/experiment
+          unzip -q /tmp/rukon-experiment.zip -d /tmp/rukon-experiment
+          SOURCE_DIR="$(find /tmp/rukon-experiment -mindepth 1 -maxdepth 1 -type d -print -quit)"
           test -n "${SOURCE_DIR}"
           cp -a "${SOURCE_DIR}/." public/experiment/
           test -f public/experiment/index.html

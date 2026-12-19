@@ -1,6 +1,6 @@
-# Kalon: testowa wersja gry
+# Rukon: testowa wersja gry
 
-Wersja testowa Kalona jest zawsze budowana z gałęzi [Karcianka/dev-mode](https://github.com/The-RozU/Karcianka/tree/dev-mode). Stabilna wersja [Karcianka/main](https://github.com/The-RozU/Karcianka/tree/main) pozostaje niezależna i nie jest modyfikowana przez publikację testową.
+Wersja testowa Rukona jest zawsze budowana z gałęzi [Karcianka/dev-mode](https://github.com/The-RozU/Karcianka/tree/dev-mode). Stabilna wersja [Karcianka/main](https://github.com/The-RozU/Karcianka/tree/main) pozostaje niezależna i nie jest modyfikowana przez publikację testową.
 
 ## Linki do gry
 
@@ -13,13 +13,13 @@ Adres główny i /dev/ są tworzone z dokładnie tego samego commita źródłowe
 
 ## Publikacja
 
-Workflow [Publikacja Kalon - wersja testowa](.github/workflows/deploy.yml) uruchamia się po push na gałąź `dev-mode` w **tym repozytorium** lub ręcznie przez GitHub Actions. Pobiera bieżące źródło `The-RozU/Karcianka@dev-mode`, sprawdza spójność numeru wersji, a następnie publikuje dwa identyczne podglądy i zachowuje archiwum eksperymentu w /experiment/.
+Workflow [Publikacja Rukon - wersja testowa](.github/workflows/deploy.yml) uruchamia się po push na gałąź `dev-mode` w **tym repozytorium** lub ręcznie przez GitHub Actions. Pobiera bieżące źródło `The-RozU/Karcianka@dev-mode`, sprawdza spójność numeru wersji, a następnie publikuje dwa identyczne podglądy i zachowuje archiwum eksperymentu w /experiment/.
 
-Aby zmiany `Karcianka/dev-mode` same uruchamiały powyższy workflow, w **repozytorium Karcianka** należy jednorazowo ustawić sekret Actions **`KALON_TEST_SYNC_TOKEN`**. Wartością powinien być fine-grained personal access token z uprawnieniem **Contents: Read and write** wyłącznie dla repozytorium `The-RozU/Karcianka-test`. Nie należy wpisywać tokenu do żadnego pliku ani wysyłać go na czacie.
+Aby zmiany `Karcianka/dev-mode` same uruchamiały powyższy workflow, w **repozytorium Karcianka** należy jednorazowo ustawić sekret Actions **`RUKON_TEST_SYNC_TOKEN`**. Wartością powinien być fine-grained personal access token z uprawnieniem **Contents: Read and write** wyłącznie dla repozytorium `The-RozU/Karcianka-test`. Nie należy wpisywać tokenu do żadnego pliku ani wysyłać go na czacie.
 
 Po ustawieniu sekretu workflow `Karcianka/.github/workflows/sync-test-preview.yml` przy każdym pushu na źródłowe `dev-mode` tworzy pusty commit powiadamiający w `Karcianka-test/dev-mode`. Ten commit uruchamia aktualizację GitHub Pages. Do pełnej synchronizacji nie jest potrzebna ręczna zmiana plików, pobieranie ZIP ani modyfikowanie `main`.
 
-Jeśli token nie jest ustawiony, publikacja po zmianach w źródłowym repozytorium **nie jest automatyczna**. Można uruchomić `Publikacja Kalon - wersja testowa` ręcznie z gałęzi `dev-mode` po udostępnieniu workflow w interfejsie Actions.
+Jeśli token nie jest ustawiony, publikacja po zmianach w źródłowym repozytorium **nie jest automatyczna**. Można uruchomić `Publikacja Rukon - wersja testowa` ręcznie z gałęzi `dev-mode` po udostępnieniu workflow w interfejsie Actions.
 
 ## Test gry
 
